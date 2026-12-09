@@ -11,7 +11,7 @@ export const site = {
   tagline: "A Safe & Comfortable Home for Girls in Kathmandu",
   description:
     "Rose Girls Hostel offers safe, clean and affordable accommodation for female students and working women in Kathmandu — with healthy home-cooked meals, 24/7 security, high-speed WiFi and a warm, supportive community.",
-  url: "https://www.rosegirlshostel.com",
+  url: "https://rosegirlshostel.vercel.app/",
   phone: "+977 9824068785",
   mobile: "+9779824068785",
   whatsapp: "9779824068785",
