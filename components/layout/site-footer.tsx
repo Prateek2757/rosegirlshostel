@@ -17,7 +17,7 @@ const socials = [
 export function SiteFooter() {
   return (
     <footer className="border-t bg-muted/60 dark:bg-card/40">
-      <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 ">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link

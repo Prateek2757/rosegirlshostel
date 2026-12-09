@@ -15,12 +15,13 @@ export default function HomePage() {
     <>
       <Hero />
       <FeaturesSection limit={10} />
+      <LocationSection />
+
       <RoomsSection />
       {/* <AmenitiesSection /> */}
       <WhyChooseUs />
       <GalleryPreview />
       {/* <FoodSection /> */}
-      <LocationSection />
       <TestimonialsSection />
       <FaqSection />
       <BookingSection />

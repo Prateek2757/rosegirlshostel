@@ -34,7 +34,7 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "px-2 pt-2 md:px-4 md:pt-3" : "px-0 pt-0",
+        scrolled ? "px-2 pt-2 md:px-4 md:pt-3" : "px-0 pt-0"
       )}
     >
       <div
@@ -42,9 +42,7 @@ export function SiteHeader() {
           "relative mx-auto flex h-15 max-w-none items-center justify-between overflow-hidden px-4 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]",
           scrolled
             ? "rounded-2xl border border-pink-200/80 bg-white/95 shadow-[0_8px_32px_rgb(74_21_48/0.12)] dark:border-white/10 dark:bg-[#171318]/70"
-            : overlaysHero
-              ? "border-b border-pink-100 bg-white/85 shadow-[0_8px_32px_rgb(18_16_20/0.16)]"
-              : "border-b border-pink-200/80 bg-white/95 shadow-soft dark:border-white/10 dark:bg-[#171318]/70",
+            : "border-b border-pink-200/80 bg-white/95 shadow-soft dark:border-white/10 dark:bg-[#171318]/70"
         )}
       >
         {/* <div
@@ -55,7 +53,7 @@ export function SiteHeader() {
           href="/"
           className={cn(
             "flex h-14 shrink-0 items-center gap-2 overflow-hidden rounded-lg",
-            overlaysHero ? "ring-/15" : "r",
+            overlaysHero ? "ring-/15" : "r"
           )}
           aria-label={`${site.name} — home`}
         >
@@ -78,7 +76,9 @@ export function SiteHeader() {
         >
           {navLinks.map((link) => {
             const active =
-              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
@@ -91,8 +91,8 @@ export function SiteHeader() {
                       ? "bg-primary text-primary-foreground"
                       : "bg-secondary/50 text-primary dark:bg-secondary dark:text-secondary-foreground"
                     : overlaysHero
-                      ? "text-muted-foreground hover:bg-accent hover:text-foreground"
-                      : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                    ? "text-muted-foreground hover:bg-accent hover:text-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
                 {link.label}
@@ -104,12 +104,13 @@ export function SiteHeader() {
         <div
           className={cn(
             "flex items-center gap-1.5 lg:justify-self-end",
-            overlaysHero && "text-foreground",
+            overlaysHero && "text-foreground"
           )}
         >
           <ThemeToggle />
           <Button
-            asChild size="lg"
+            asChild
+            size="lg"
             className="hidden h-10 bg-linear-to-r from-primary to-[#f06292] px-3.5 text-sm text-primary-foreground shadow-soft transition-shadow duration-200 hover:shadow-lifted sm:flex"
           >
             <Link href="/book">Book a Room</Link>
@@ -117,15 +118,25 @@ export function SiteHeader() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Open menu"
+              >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-80">
               <SheetHeader>
-                <SheetTitle className="font-heading text-primary">{site.name}</SheetTitle>
+                <SheetTitle className="font-heading text-primary">
+                  {site.name}
+                </SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-1 px-4" aria-label="Mobile navigation">
+              <nav
+                className="flex flex-col gap-1 px-4"
+                aria-label="Mobile navigation"
+              >
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}

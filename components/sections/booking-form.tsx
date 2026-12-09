@@ -195,7 +195,7 @@ export function BookingForm({ defaultRoom }: { defaultRoom?: string }) {
           size="lg"
           disabled={pending}
           onClick={() => setIntent("reserve")}
-          className="flex-1 bg-gradient-to-r from-primary to-[#f06292] text-primary-foreground shadow-soft transition-shadow duration-200 hover:shadow-lifted dark:to-[#f06292]"
+          className="flex-1 bg-gradient-to-r from-primary py-1.5 to-[#f06292] text-primary-foreground shadow-soft transition-shadow duration-200 hover:shadow-lifted dark:to-[#f06292]"
         >
           {pending && intent === "reserve" ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -208,7 +208,7 @@ export function BookingForm({ defaultRoom }: { defaultRoom?: string }) {
           variant="outline"
           disabled={pending}
           onClick={() => setIntent("visit")}
-          className="flex-1"
+          className="flex-1 p-1.5"
         >
           {pending && intent === "visit" ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />

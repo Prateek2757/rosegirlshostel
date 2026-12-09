@@ -321,7 +321,7 @@ export function LocationSection() {
     <section
       id="location"
       aria-labelledby="location-heading"
-      className="relative isolate overflow-hidden bg-[#fffafd] py-20 text-[#29202a] dark:bg-[#100e13] dark:text-[#f8f2f6] md:py-28"
+      className="relative isolate overflow-hidden bg-[#fffafd] py-18 text-[#29202a] dark:bg-[#100e13] dark:text-[#f8f2f6] "
     >
       <div className="pointer-events-none absolute left-[-12rem] top-[-18rem] size-[34rem] rounded-full bg-[#f8ddea]/35 blur-3xl dark:bg-[#9c285c]/10" />
       <div className="pointer-events-none absolute bottom-[-18rem] right-[-12rem] size-[36rem] rounded-full bg-[#f5c9dd]/25 blur-3xl dark:bg-[#a54c8b]/10" />

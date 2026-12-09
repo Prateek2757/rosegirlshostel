@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     default: `${site.name} — Safe & Comfortable Girls Hostel in Kathmandu`,
     template: `%s | ${site.name}`,
   },
+  verification: {
+
+    google: "googlebbe1552cd13b4ec3.html",
+
+  },
   description: site.description,
   keywords: [
     "girls hostel Kathmandu",
