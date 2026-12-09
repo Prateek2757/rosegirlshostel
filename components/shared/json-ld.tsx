@@ -19,9 +19,11 @@ export function HostelJsonLd() {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
       addressLocality: site.address.city,
+      addressRegion: site.address.region,
       postalCode: site.address.postalCode,
       addressCountry: "NP",
     },
+    hasMap: site.mapUrl,
     geo: {
       "@type": "GeoCoordinates",
       latitude: site.address.lat,

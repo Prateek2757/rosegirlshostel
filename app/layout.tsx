@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "ladies hostel Nepal",
     "safe hostel for girls",
     "student accommodation Kathmandu",
-    "girls hostel New Baneshwor",
+    "girls hostel Devkota Sadak",
     "hostel with food Kathmandu",
     "working women hostel",
   ],

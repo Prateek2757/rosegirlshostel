@@ -93,7 +93,7 @@ export const features: Feature[] = [
   {
     icon: Bus,
     title: "Near Public Transport",
-    description: "2 minutes' walk to the New Baneshwor bus stop.",
+    description: "Located on Devkota Sadak with access to public transport in Kathmandu.",
   },
   {
     icon: Siren,

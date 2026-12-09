@@ -40,7 +40,9 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                {site.address.street}, {site.address.city}, {site.address.country}
+                <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+                  {site.address.full}
+                </a>
               </li>
               <li>
                 <a

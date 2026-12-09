@@ -11,7 +11,7 @@ import { site } from "@/lib/data/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Rose Girls Hostel in New Baneshwor, Kathmandu — call, WhatsApp, email or visit us. Emergency contact available 24/7 for residents and parents.",
+    "Contact Rose Girls Hostel on Devkota Sadak, Kathmandu — call, WhatsApp, email or visit us. Emergency contact available 24/7 for residents and parents.",
   alternates: { canonical: "/contact" },
 };
 
@@ -31,7 +31,8 @@ const contactItems = [
   {
     icon: MapPin,
     title: "Address",
-    lines: [site.address.street, `${site.address.city}, ${site.address.country}`],
+    lines: [site.address.street, `${site.address.city}, ${site.address.region} ${site.address.postalCode}`, `Plus Code: ${site.address.plusCode}`, site.address.country],
+    href: site.mapUrl,
   },
   {
     icon: Clock3,

@@ -1,134 +1,287 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/lib/data/site";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CalendarCheck, Check, Play, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Counter } from "@/components/motion/counter";
-import { heroStats, site } from "@/lib/data/site";
-import heroImage from "@/public/images/hostel-exterior.webp";
+import {
+  ArrowRight,
+  BedDouble,
+  CalendarCheck,
+  Flower2,
+  GraduationCap,
+  HeartHandshake,
+  MapPin,
+  ShieldCheck,
+  Utensils,
+  Wifi,
+  type LucideIcon,
+} from "lucide-react";
+import type { CSSProperties } from "react";
+
+type Node = {
+  label: string;
+  icon: LucideIcon;
+  x: number;
+  y: number;
+  lightColor: string;
+  darkColor: string;
+};
+
+type Line = {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+};
+
+// The SVG and its icon overlays use the same viewBox coordinates,
+// so the connecting lines stay attached when the container resizes.
+const desktopNodes: Node[] = [
+  { icon: ShieldCheck, label: "24/7 security", x: 168, y: 48, lightColor: "#397C63", darkColor: "#A5D6BD" },
+  { icon: GraduationCap, label: "A place to grow", x: 72, y: 184, lightColor: "#7160B0", darkColor: "#BEAFFA" },
+  { icon: Utensils, label: "Homemade meals", x: 288, y: 244, lightColor: "#B36943", darkColor: "#F0B394" },
+  { icon: HeartHandshake, label: "Caring community", x: 168, y: 332, lightColor: "#B34372", darkColor: "#FFB2CC" },
+  { icon: BedDouble, label: "Comfortable rooms", x: 1032, y: 48, lightColor: "#426EB2", darkColor: "#A9C5FF" },
+  { icon: Wifi, label: "High-speed Wi-Fi", x: 1128, y: 184, lightColor: "#7160B0", darkColor: "#BEAFFA" },
+  { icon: MapPin, label: "Connected location", x: 912, y: 244, lightColor: "#397C63", darkColor: "#A5D6BD" },
+  { icon: CalendarCheck, label: "Everyday support", x: 1032, y: 332, lightColor: "#B36943", darkColor: "#F0B394" },
+];
+
+const desktopLines: Line[] = [
+  { x1: 168, y1: 48, x2: 1032, y2: 48 },
+  { x1: 168, y1: 332, x2: 168, y2: 48 },
+  { x1: 1032, y1: 332, x2: 1032, y2: 48 },
+  { x1: 72, y1: 184, x2: 550, y2: 184 },
+  { x1: 1128, y1: 184, x2: 650, y2: 184 },
+  { x1: 600, y1: 48, x2: 600, y2: 136 },
+  { x1: 288, y1: 244, x2: 288, y2: 184 },
+  { x1: 912, y1: 244, x2: 912, y2: 184 },
+];
+
+// A deliberate mobile diagram, not a squashed desktop graphic.
+const mobileNodes: Node[] = [
+  { ...desktopNodes[0], x: 36, y: 42 },
+  { ...desktopNodes[1], x: 36, y: 142 },
+  { ...desktopNodes[2], x: 91, y: 238 },
+  { ...desktopNodes[3], x: 36, y: 238 },
+  { ...desktopNodes[4], x: 324, y: 42 },
+  { ...desktopNodes[5], x: 324, y: 142 },
+  { ...desktopNodes[6], x: 269, y: 238 },
+  { ...desktopNodes[7], x: 324, y: 238 },
+];
+
+const mobileLines: Line[] = [
+  { x1: 36, y1: 42, x2: 324, y2: 42 },
+  { x1: 36, y1: 238, x2: 36, y2: 42 },
+  { x1: 324, y1: 238, x2: 324, y2: 42 },
+  { x1: 36, y1: 142, x2: 140, y2: 142 },
+  { x1: 324, y1: 142, x2: 220, y2: 142 },
+  { x1: 180, y1: 42, x2: 180, y2: 103 },
+  { x1: 91, y1: 238, x2: 91, y2: 142 },
+  { x1: 269, y1: 238, x2: 269, y2: 142 },
+];
+
+function ConnectionDiagram({
+  mobile = false,
+  reducedMotion = false,
+}: {
+  mobile?: boolean;
+  reducedMotion?: boolean;
+}) {
+  const width = mobile ? 360 : 1200;
+  const height = mobile ? 280 : 380;
+  const nodes = mobile ? mobileNodes : desktopNodes;
+  const lines = mobile ? mobileLines : desktopLines;
+  const hub = mobile ? { x: 180, y: 142 } : { x: 600, y: 184 };
+
+  return (
+    <div
+      className={`relative mx-auto w-full ${mobile ? "aspect-[360/280] max-w-[430px]" : "aspect-[1200/380] max-w-[1200px]"}`}
+      role="img"
+      aria-label="Rose Girls Hostel connects secure rooms, educational opportunities, homemade meals, caring community, Wi-Fi, and everyday support."
+    >
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="xMidYMid meet"
+        className="absolute inset-0 size-full overflow-visible"
+        aria-hidden="true"
+      >
+        {lines.map((line, i) => (
+          <g key={i}>
+            {/* Soft base track, plus the thin rose-violet connection. */}
+            <path
+              d={`M${line.x1} ${line.y1} L${line.x2} ${line.y2}`}
+              className="stroke-[#F4E5EB] dark:stroke-[#29222D]"
+              strokeWidth={mobile ? 5 : 7}
+              strokeLinecap="round"
+            />
+            <path
+              d={`M${line.x1} ${line.y1} L${line.x2} ${line.y2}`}
+              className="stroke-[#C997B7] dark:stroke-[#906E9A]"
+              strokeWidth="2"
+              strokeOpacity=".8"
+              strokeLinecap="round"
+            />
+            {!reducedMotion && (
+              <motion.circle
+                r={mobile ? 2.4 : 2.8}
+                className="fill-[#C24D80] dark:fill-[#FFE2F1]"
+                style={{ filter: "drop-shadow(0 0 5px #E58DB8)" }}
+                initial={{ cx: line.x1, cy: line.y1, opacity: 0 }}
+                animate={{
+                  cx: [line.x1, line.x2],
+                  cy: [line.y1, line.y2],
+                  opacity: [0, 1, 1, 0],
+                }}
+                transition={{
+                  duration: 4.7 + i * 0.28,
+                  delay: -(i * 0.85),
+                  ease: "linear",
+                  repeat: Infinity,
+                }}
+              />
+            )}
+          </g>
+        ))}
+
+        {!mobile && (
+          <g className="stroke-[#D7BDD0] dark:stroke-[#514656]" strokeWidth="1.5" strokeLinecap="round" opacity=".75">
+            <path d="M315 39 V57 M460 39 V57 M850 39 V57 M985 39 V57" />
+            <path d="M260 175 V193 M390 175 V193 M810 175 V193 M940 175 V193" />
+            <path d="M159 115 H177 M159 267 H177 M1023 115 H1041 M1023 267 H1041" />
+          </g>
+        )}
+      </svg>
+
+      {!mobile && (
+        <>
+          <span className="absolute left-[35%] top-[12.6%] z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F0D9E3] bg-white px-3 py-1.5 text-[11px] text-[#816777] shadow-sm dark:border-white/10 dark:bg-[#211A24] dark:text-[#CEB8CA]">
+            Peace of mind
+          </span>
+          <span className="absolute left-[65%] top-[12.6%] z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F0D9E3] bg-white px-3 py-1.5 text-[11px] text-[#816777] shadow-sm dark:border-white/10 dark:bg-[#211A24] dark:text-[#CEB8CA]">
+            Everything connected
+          </span>
+          <span className="absolute left-[35%] top-[67%] -translate-x-1/2 text-xs text-[#927D89] dark:text-[#A798A5]">
+            A little more like home
+          </span>
+          <span className="absolute left-[65%] top-[67%] -translate-x-1/2 text-xs text-[#927D89] dark:text-[#A798A5]">
+            Space for what&apos;s next
+          </span>
+        </>
+      )}
+
+      {nodes.map(({ icon: Icon, label, x, y, lightColor, darkColor }) => (
+        <div
+          key={label}
+          title={label}
+          className="group absolute z-20 -translate-x-1/2 -translate-y-1/2"
+          style={{
+            left: `${(x / width) * 100}%`,
+            top: `${(y / height) * 100}%`,
+            "--node-light": lightColor,
+            "--node-dark": darkColor,
+          } as CSSProperties}
+        >
+          <div
+            className={`flex items-center justify-center border border-[#F1DCE5] bg-white text-[var(--node-light)] shadow-[0_8px_26px_rgba(139,63,100,0.10)] transition-transform duration-300 group-hover:-translate-y-1 dark:border-white/10 dark:bg-[#211D25] dark:text-[var(--node-dark)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.25)] ${mobile ? "size-10 rounded-xl" : "size-11 rounded-[15px] md:size-14 md:rounded-[17px]"}`}
+          >
+            <Icon className="size-[48%]" strokeWidth={1.8} aria-hidden="true" />
+          </div>
+        </div>
+      ))}
+
+      <div
+        className="absolute z-30 -translate-x-1/2 -translate-y-1/2"
+        style={{ left: `${(hub.x / width) * 100}%`, top: `${(hub.y / height) * 100}%` }}
+      >
+        <div className={`flex items-center justify-center rounded-[23px] border border-[#F5BED3] bg-gradient-to-br from-[#F7C9DC] via-[#E98BB2] to-[#BE4F83] text-white shadow-[0_10px_45px_rgba(194,77,128,0.25)] dark:border-[#F3B6D2]/30 dark:from-[#DE94B8] dark:via-[#C95C91] dark:to-[#973E71] dark:shadow-[0_0_65px_rgba(216,111,157,0.20)] ${mobile ? "size-[72px]" : "size-[88px]"}`}>
+          <Flower2 className="size-[46%]" strokeWidth={1.5} aria-hidden="true" />
+        </div>
+        <span className={`absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap font-semibold tracking-[0.15em] text-[#A83F72] dark:text-[#F0B4CE] ${mobile ? "text-[9px]" : "text-[11px]"}`}>
+          ROSE GIRLS HOSTEL
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
-  const reduced = useReducedMotion();
-  const fadeUp = (delay: number) => ({
-    initial: { opacity: 0, y: reduced ? 0 : 28 },
+  const reducedMotion = Boolean(useReducedMotion());
+  const reveal = (delay: number) => ({
+    initial: reducedMotion ? false : { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease: [0.21, 0.65, 0.36, 1] as const },
+    transition: { duration: 0.7, delay, ease: "easeOut" as const },
   });
 
   return (
-    <section className="relative flex min-h-[860px] flex-col justify-center overflow-hidden lg:min-h-[min(920px,100svh)]">
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src={heroImage}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[60%_center] sm:object-[62%_center]"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(25,18,21,0.91)_0%,rgba(28,20,23,0.74)_38%,rgba(25,20,22,0.30)_70%,rgba(20,20,20,0.08)_100%)] max-md:bg-[linear-gradient(90deg,rgba(25,18,21,0.91)_0%,rgba(28,20,23,0.75)_60%,rgba(25,20,22,0.38)_100%)]" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#1d1719]/60 via-transparent to-[#1d1719]/12" />
-        <div className="hero-grain absolute inset-0 opacity-30" />
-      </div>
+    <section
+      className="relative isolate overflow-hidden bg-[#FFFAFC] text-[#2D222B] transition-colors duration-300 dark:bg-[#100D13] dark:text-[#FAF2F7]"
+      aria-labelledby="hero-heading"
+    >
+      {/* A faint blush glow instead of a flat white background. */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_72%,rgba(238,156,190,0.16),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_50%_75%,rgba(186,74,132,0.13),transparent_62%)]" />
+      <div className="pointer-events-none absolute left-1/2 top-[-290px] h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-[#FFEAF2]/60 blur-[100px] dark:bg-[#7C2D56]/10" />
 
-      <div className="mx-auto w-full max-w-[1360px] px-5 pt-28 pb-12 md:px-8 lg:px-10 lg:pt-32 lg:pb-10">
-        <div className="max-w-[720px]">
-          <motion.p
-            {...fadeUp(0)}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#fff9f5]/15 bg-[#2b2024]/40 px-4 py-2.5 text-[13px] font-medium text-[#eee5e8] shadow-[0_8px_30px_rgb(0_0_0/0.10)] backdrop-blur-md"
-          >
-            <ShieldCheck className="size-4 text-[#c8a46a]" aria-hidden="true" />
-            Trusted by 50+ families since 2024
-          </motion.p>
-
-          <motion.h1
-            {...fadeUp(0.1)}
-            className="max-w-[700px] font-heading text-[clamp(3rem,6.1vw,5rem)] leading-[1.01] font-bold tracking-[-0.045em] text-balance"
-          >
-            <span className="block text-[#fff9f5]">Feel at home.</span>
-            <span className="block text-[#d84372]">Live with confidence.</span>
-          </motion.h1>
-
-          <motion.div {...fadeUp(0.2)} className="mt-6 max-w-[610px]">
-            <p className="text-base leading-7 text-[#e2d9dc] sm:text-lg sm:leading-8">
-              Safe, comfortable living designed for students and young women —
-              with healthy meals, modern amenities and everything you need close
-              to home.
-            </p>
-            <p className="mt-2 text-sm leading-6 text-[#cfc4c8] sm:text-[15px]">
-              Conveniently located near colleges, hospitals and public transport.
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.32)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button
-              asChild
-              size="lg"
-              className="h-14 w-full rounded-[14px] bg-[#c51f57] px-6 text-base font-semibold text-[#fff9f5] shadow-[0_12px_28px_rgb(138_17_62/0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b7194e] hover:shadow-[0_15px_32px_rgb(138_17_62/0.28)] sm:w-auto"
-            >
-              <Link href="/rooms">Explore Rooms <ArrowRight className="size-4" /></Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-14 w-full rounded-[14px] border-[#fff9f5]/25 bg-[#fff9f5]/8 px-6 text-base font-semibold text-[#fff9f5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fff9f5]/40 hover:bg-[#fff9f5]/14 hover:text-white sm:w-auto"
-            >
-              <Link href="/contact">
-                <CalendarCheck className="size-4.5" /> Schedule a Visit
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="ghost"
-              className="h-12 justify-start rounded-xl px-2 text-sm font-medium text-[#e2d9dc] transition-colors duration-200 hover:bg-transparent hover:text-white sm:px-3"
-            >
-              <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">
-                <span className="flex size-8 items-center justify-center rounded-full border border-[#fff9f5]/20 bg-[#fff9f5]/8">
-                  <Play className="ml-0.5 size-3.5 fill-current" aria-hidden="true" />
-                </span>
-                Watch Hostel Tour
-              </a>
-            </Button>
-          </motion.div>
-
-          <motion.ul
-            {...fadeUp(0.4)}
-            className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#d8cfd2] sm:text-[13px]"
-            aria-label="Why families trust Rose Girls Hostel"
-          >
-            {["Secure accommodation", "Female-friendly environment", "Family trusted"].map((item) => (
-              <li key={item} className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-[#c8a46a]" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </motion.ul>
-        </div>
-
-        <motion.dl
-          {...fadeUp(0.52)}
-          className="mt-10 grid grid-cols-2 overflow-hidden rounded-3xl border border-[#fff9f5]/14 bg-[#2b2024]/55 shadow-[0_18px_55px_rgb(16_10_13/0.20)] backdrop-blur-xl lg:mt-12 lg:grid-cols-4"
+      <div className="relative mx-auto max-w-[1360px] px-5 pb-14 pt-28 text-center sm:px-8 sm:pt-32 md:px-10 md:pb-20 md:pt-26">
+        <motion.p
+          {...reveal(0)}
+          className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#F0D7E2] bg-white/75 px-4 py-2 text-[10px] font-medium tracking-[0.18em] text-[#85566F] shadow-[0_3px_14px_rgba(170,86,128,0.05)] dark:border-[#75425D]/50 dark:bg-white/[0.04] dark:text-[#EDC3D5] sm:text-xs"
         >
-          {heroStats.map((stat, index) => (
-            <div
-              key={stat.label}
-              className="relative min-h- px-4 py-4 sm:px-6 lg:min-h-18 lg:px-7 lg:py-4 [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0 lg:[&:not(:first-child)]:border-l border-[#fff9f5]/10"
-            >
-              {/* <span className="text-[11px] font-semibold tracking-[0.2em] text-[#c8a46a]">{String(index + 1).padStart(2, "0")}</span> */}
-              <dd className="mt-1 font-heading text-2xl font-semibold tracking-tight text-[#fff9f5] sm:text-3xl">
-                <Counter value={stat.value} suffix={stat.suffix} />
-              </dd>
-              <dt className="mt-1 text-xs leading-5 text-[#d8cfd2] sm:text-sm">{stat.label}</dt>
-            </div>
-          ))}
-        </motion.dl>
-      </div>
+          <span className="size-1.5 rounded-full bg-[#CE6B97] shadow-[0_0_10px_#ECA4C1]" />
+          YOUR NEXT CHAPTER STARTS HERE
+        </motion.p>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-background/80 to-transparent" />
+        <motion.h1
+          {...reveal(0.08)}
+          id="hero-heading"
+          className="mx-auto max-w-[1040px] text-balance font-sans text-[clamp(2rem,5vw,5rem)] font-medium leading-[1.07] tracking-[-0.065em]"
+        >
+          A place to belong.
+          <br />
+          Everything to <span className="text-[#C24D80] dark:text-[#F0A8C7]">become.</span>
+        </motion.h1>
+
+        <motion.p
+          {...reveal(0.16)}
+          className="mx-auto mt-7 max-w-[540px] text-sm leading-7 text-[#766773] dark:text-[#B6A9B3] sm:text-[17px]"
+        >
+          More than a room. A safe, welcoming home for students and young women
+          in Kathmandu. Your everyday, beautifully connected.
+        </motion.p>
+
+        <motion.div {...reveal(0.24)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/rooms"
+            className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[#B84075] px-6 text-sm font-medium text-white shadow-[0_8px_25px_rgba(184,64,117,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#9E2B60] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CE6B97] dark:bg-[#F0A7C6] dark:text-[#301B29] dark:hover:bg-[#FFD0E3]"
+          >
+            Find your room
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#EBCBD9] bg-white/85 px-6 text-sm font-medium text-[#633F54] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#DFA8C0] hover:bg-[#FFF2F7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CE6B97] dark:border-white/15 dark:bg-white/[0.05] dark:text-[#FAEDF5] dark:hover:border-[#EBA6C4]/45 dark:hover:bg-white/10"
+          >
+            Schedule a visit
+          </Link>
+        </motion.div>
+
+        <motion.div {...reveal(0.36)} className="mx-auto mt-12 hidden w-full max-w-[1200px] md:block lg:mt-16">
+          <ConnectionDiagram reducedMotion={reducedMotion} />
+        </motion.div>
+        <motion.div {...reveal(0.36)} className="mx-auto mt-12 block w-full md:hidden">
+          <ConnectionDiagram mobile reducedMotion={reducedMotion} />
+        </motion.div>
+
+        <motion.p
+          {...reveal(0.44)}
+          className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-[#9A8492] dark:text-[#A89AA5] md:mt-5"
+        >
+          <MapPin className="size-3.5 text-[#BD5F8A] dark:text-[#E5A2C1]" aria-hidden="true" />
+          {site.address.street}, {site.address.city}
+          <span className="mx-1 text-[#E7CDD8] dark:text-white/20">/</span>
+          A little closer to home.
+        </motion.p>
+      </div>
     </section>
   );
 }

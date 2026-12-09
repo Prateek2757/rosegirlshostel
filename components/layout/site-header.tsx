@@ -41,10 +41,10 @@ export function SiteHeader() {
         className={cn(
           "relative mx-auto flex h-15 max-w-none items-center justify-between overflow-hidden px-4 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]",
           scrolled
-            ? "rounded-2xl border border-white/60 bg-white/65 shadow-[0_8px_32px_rgb(74_21_48/0.12)] dark:border-white/10 dark:bg-[#171318]/70"
+            ? "rounded-2xl border border-pink-200/80 bg-white/95 shadow-[0_8px_32px_rgb(74_21_48/0.12)] dark:border-white/10 dark:bg-[#171318]/70"
             : overlaysHero
-              ? "border-b border-white/20 bg-[#351522]/45 shadow-[0_8px_32px_rgb(18_16_20/0.16)]"
-              : "border-b border-white/60 bg-white/65 shadow-soft dark:border-white/10 dark:bg-[#171318]/70",
+              ? "border-b border-pink-100 bg-white/85 shadow-[0_8px_32px_rgb(18_16_20/0.16)]"
+              : "border-b border-pink-200/80 bg-white/95 shadow-soft dark:border-white/10 dark:bg-[#171318]/70",
         )}
       >
         {/* <div
@@ -91,7 +91,7 @@ export function SiteHeader() {
                       ? "bg-primary text-primary-foreground"
                       : "bg-secondary/50 text-primary dark:bg-secondary dark:text-secondary-foreground"
                     : overlaysHero
-                      ? "text-white/80 hover:bg-white/10 hover:text-white"
+                      ? "text-muted-foreground hover:bg-accent hover:text-foreground"
                       : "text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
               >
@@ -104,7 +104,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "flex items-center gap-1.5 lg:justify-self-end",
-            overlaysHero && "text-white",
+            overlaysHero && "text-foreground",
           )}
         >
           <ThemeToggle />

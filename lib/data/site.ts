@@ -1,3 +1,6 @@
+const coordinates = { lat: 27.6953125, lng: 85.33767187 } as const;
+const mapQuery = `${coordinates.lat},${coordinates.lng}`;
+
 /**
  * Global site identity and contact details.
  * Update this single file when the hostel's real details change.
@@ -15,13 +18,15 @@ export const site = {
   email: "hello@rosegirlshostel.com",
   emergencyPhone: "+977 9824902757",
   address: {
-    street: "Mahadevsthan Marg, New Baneshwor",
+    street: "Devkota Sadak",
+    region: "Bagmati Province",
+    plusCode: "M8WQ+43F",
+    full: "M8WQ+43F, Devkota Sadak, Kathmandu, Bagmati Province 44600, Nepal",
     city: "Kathmandu",
     postalCode: "44600",
     country: "Nepal",
     /** Coordinates used for the map embed and LocalBusiness schema. */
-    lat: 27.696222,
-    lng: 85.334833,
+    ...coordinates,
   },
   openingHours: "Sun–Sat: 6:00 AM – 9:00 PM (office), residents 24/7",
   googleRating: 4.8,
@@ -32,11 +37,11 @@ export const site = {
     tiktok: "https://tiktok.com/@rosegirlshostel",
     youtube: "https://youtube.com/@rosegirlshostel",
   },
-  mapEmbedUrl:
-    "https://www.google.com/maps/embed/v1/place?key=YOUR_GOOGLE_MAPS_API_KEY&q=27.696222,85.334833&zoom=17",
-  /** Fallback embed that works without an API key. */
-  mapEmbedFallback:
-    "https://maps.google.com/maps?q=27.696222%2C85.334833&t=&z=17&ie=UTF8&iwloc=&output=embed",
+  mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`,
+  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`,
+  mapEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=17&output=embed`,
+  /** Embed works without an API key. */
+  mapEmbedFallback: `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=17&output=embed`,
 } as const;
 
 export const heroStats = [

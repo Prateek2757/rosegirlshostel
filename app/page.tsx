@@ -19,7 +19,7 @@ export default function HomePage() {
       {/* <AmenitiesSection /> */}
       <WhyChooseUs />
       <GalleryPreview />
-      <FoodSection />
+      {/* <FoodSection /> */}
       <LocationSection />
       <TestimonialsSection />
       <FaqSection />
