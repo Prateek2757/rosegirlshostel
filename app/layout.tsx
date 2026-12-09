@@ -28,9 +28,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   verification: {
-
     google: "googlebbe1552cd13b4ec3.html",
-
   },
   description: site.description,
   keywords: [
@@ -79,6 +77,12 @@ export default function RootLayout({
       className={`${inter.variable} ${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <meta
+          name="google-site-verification"
+          content="oT13hoy1l7r_8WIwPeC7oTw9ZcsRjVx-SF8KhCUeYnA"
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <a
