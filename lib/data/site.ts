@@ -15,7 +15,7 @@ export const site = {
   url: "https://rosegirlshostel.vercel.app/",
   logo: "/icon.png",
   image: {
-    url: "/images/hostel-exterior.webp",
+    url: "",
     width: 1178,
     height: 904,
     alt: "Rose Girls Hostel exterior in Mid Baneshwor, Kathmandu",
