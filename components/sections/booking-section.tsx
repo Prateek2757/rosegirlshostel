@@ -6,23 +6,23 @@ import { BookingForm } from "@/components/sections/booking-form";
 const assurances = [
   {
     icon: Clock3,
-    title: "Reply within hours",
-    text: "We confirm availability and call you back the same day.",
+    title: "Confirm availability",
+    text: "Share your room preference and intended move-in date on WhatsApp.",
   },
   {
     icon: Wallet,
-    title: "No hidden charges",
-    text: "One transparent monthly fee — meals, WiFi and laundry included.",
+    title: "Ask for the full cost",
+    text: "Check the monthly fee, deposit, admission charge and any extras.",
   },
   {
     icon: ShieldCheck,
     title: "Visit before you decide",
-    text: "Tour the hostel with your parents before paying anything.",
+    text: "Arrange a viewing with your family and inspect the offered room.",
   },
   {
     icon: BadgeCheck,
-    title: "Refundable deposit",
-    text: "One month's deposit, returned in full when you leave.",
+    title: "Check the stay terms",
+    text: "Confirm the minimum stay, notice period and deposit refund conditions.",
   },
 ];
 
@@ -36,7 +36,7 @@ export function BookingSection({ defaultRoom }: { defaultRoom?: string }) {
               align="left"
               eyebrow="Book your room"
               title="Your new home is one inquiry away"
-              description="Fill in the form and we'll get back to you within a few hours — or drop by for chiya and a tour, no appointment needed."
+              description="Ask for current room availability, fees and a viewing time. Confirm your appointment with Rose on WhatsApp before travelling."
               className="mb-8"
             />
             <Reveal delay={0.1}>

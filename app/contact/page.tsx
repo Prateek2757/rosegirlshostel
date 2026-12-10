@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Clock3, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/shared/page-hero";
@@ -8,12 +8,12 @@ import { BookingForm } from "@/components/sections/booking-form";
 import { LocationSection } from "@/components/sections/location-section";
 import { site } from "@/lib/data/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata = pageMetadata({
+  title: "Contact & Directions in Mid Baneshwor",
   description:
-    "Contact Rose Girls Hostel on Devkota Sadak, Kathmandu — call, WhatsApp, email or visit us. Emergency contact available 24/7 for residents and parents.",
-  alternates: { canonical: "/contact" },
-};
+    "Find Rose Girls Hostel on Devkota Sadak, Mid Baneshwor, Kathmandu. Contact us on WhatsApp for current fees, room photos and viewing times.",
+  path: "/contact",
+});
 
 const contactItems = [
   {

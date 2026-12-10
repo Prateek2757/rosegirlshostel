@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/page-hero";
 import { FoodSection } from "@/components/sections/food-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
 
-export const metadata: Metadata = {
-  title: "Food & Weekly Menu",
+export const metadata = pageMetadata({
+  title: "Meals & Weekly Menu",
   description:
-    "Healthy, home-cooked meals three times a day at Rose Girls Hostel — see the full weekly menu with vegetarian options and festival specials.",
-  alternates: { canonical: "/food" },
-};
+    "Ask Rose Girls Hostel in Mid Baneshwor about current meal inclusions, serving times, the weekly menu and dietary requirements before booking.",
+  path: "/food",
+});
 
 export default function FoodPage() {
   return (

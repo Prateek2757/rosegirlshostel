@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/page-hero";
 import { FeaturesSection } from "@/components/sections/features-section";
 import { AmenitiesSection } from "@/components/sections/amenities-section";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { CtaBanner } from "@/components/sections/cta-banner";
 
-export const metadata: Metadata = {
-  title: "Facilities & Safety Standards",
+export const metadata = pageMetadata({
+  title: "Hostel Facilities & Student Enquiries",
   description:
-    "Explore the facilities at Rose Girls Hostel — 24/7 security, CCTV, biometric entry, study hall, high-speed WiFi, laundry, power backup and more.",
-  alternates: { canonical: "/facilities" },
-};
+    "Discuss bathrooms, study space, Wi-Fi, hot water, meals and entry arrangements at Rose Girls Hostel in Kathmandu before choosing your room.",
+  path: "/facilities",
+});
 
 export default function FacilitiesPage() {
   return (

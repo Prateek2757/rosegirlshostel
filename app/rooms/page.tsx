@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/page-hero";
 import { RoomCard } from "@/components/shared/room-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -6,20 +6,20 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { FaqSection } from "@/components/sections/faq-section";
 import { rooms } from "@/lib/data/rooms";
 
-export const metadata: Metadata = {
-  title: "Rooms & Pricing",
+export const metadata = pageMetadata({
+  title: "Girls Hostel Rooms in Mid Baneshwor",
   description:
-    "Compare single, twin sharing, triple sharing and deluxe rooms at Rose Girls Hostel, Kathmandu. All rooms include meals, WiFi, laundry and housekeeping.",
-  alternates: { canonical: "/rooms" },
-};
+    "Explore room options at Rose Girls Hostel, Mid Baneshwor, Kathmandu. Confirm sharing, bathroom arrangements, monthly fees and current availability.",
+  path: "/rooms",
+});
 
 export default function RoomsPage() {
   return (
     <>
       <PageHero
         eyebrow="Rooms & pricing"
-        title="Choose the room that feels like yours"
-        description="Four room types, one promise: clean, safe, fully-furnished living with meals, WiFi, laundry and housekeeping included in every price."
+        title="Girls hostel rooms in Mid Baneshwor"
+        description="Explore monthly accommodation at Rose Girls Hostel, Kathmandu. Ask which room is currently available, how many people share it and what the fee includes."
         breadcrumbs={[{ name: "Rooms", href: "/rooms" }]}
       />
       <section className="section-padding pt-4 md:pt-6">

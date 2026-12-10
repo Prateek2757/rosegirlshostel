@@ -60,11 +60,10 @@ export function SiteHeader() {
           <Image
             src="/images/rosegirlhostellogo.png"
             alt="Rose Girls Hostel"
-            width={3600}
+            width={1536}
             height={1024}
             priority
-            unoptimized
-            sizes="1944px"
+            sizes="152px"
             className="h-14 w-38 object-cover object-center"
           />
           <span className="sr-only">{site.name}</span>

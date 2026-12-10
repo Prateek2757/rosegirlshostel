@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/page-hero";
 import { site } from "@/lib/data/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms & Conditions",
   description: `Terms and conditions for staying at ${site.name}, Kathmandu.`,
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 const sections = [
   {

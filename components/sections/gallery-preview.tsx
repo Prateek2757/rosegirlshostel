@@ -11,7 +11,7 @@ export function GalleryPreview() {
         <SectionHeading
           eyebrow="Gallery"
           title="Take a look inside"
-          description="Real photos of our rooms, food, study spaces and community life — nothing staged."
+          description="Explore the gallery, then request current photos of the available room and bathroom before arranging your visit."
         />
         <MasonryGallery limit={8} />
         <div className="mt-10 text-center">

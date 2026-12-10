@@ -20,7 +20,7 @@ app/                  Routes (App Router, Server Components by default)
   page.tsx            Homepage — hero, features, rooms, gallery, food, FAQ, booking
   rooms/[slug]/       Room detail pages (SSG via generateStaticParams)
   actions/inquiry.ts  Server action handling the booking form
-  sitemap.ts          XML sitemap · robots.ts · opengraph-image.tsx (OG card)
+  sitemap.ts          XML image sitemap · robots.ts · brand favicon/icon/apple-icon
 components/
   ui/                 shadcn/ui primitives
   layout/             Sticky glass navbar, footer, floating WhatsApp/call CTA, theme toggle
@@ -60,3 +60,31 @@ details or testimonials there without touching components. Global identity
   4.5:1 contrast, `prefers-reduced-motion` respected in all animations.
 - **SEO** — per-page metadata, canonical URLs, Open Graph + Twitter cards,
   Schema.org (Hostel, FAQPage, BreadcrumbList), sitemap.xml, robots.txt.
+
+## Search launch and measurement
+
+The homepage targets girls hostel accommodation in Kathmandu and Mid Baneshwor.
+Its comparison checklist answers the intent behind “best girls hostel in Kathmandu”
+without claiming an unsupported ranking. Search positions are not guaranteed.
+
+- `lib/seo.ts` supplies page-specific canonical URLs and matching share metadata.
+  `lib/data/site.ts` supplies the business name, production origin and preview image.
+- Keep `site.url` set to the public production domain. Deploy first, then use Google
+  Search Console URL Inspection on the homepage and submit `/sitemap.xml`.
+- The existing Search Console HTML token is preserved in `app/layout.tsx`.
+  Account ownership and verification still need checking in Search Console.
+- Check for an existing Google Business Profile before creating one. Verify the
+  entrance pin and use the signboard name, correct phone and actual viewing hours.
+- Publish owner-confirmed monthly fees per person, deposit, meal inclusions and
+  real room/bathroom photos. Existing room artwork and facility descriptions still
+  need owner verification. Do not republish placeholder testimonials, ratings or
+  unverified campus walking times.
+- Use the homepage WhatsApp button for direct enquiries. The enquiry form still
+  only logs submissions; connect delivery before relying on it for incoming leads.
+- Track Maps and organic Search separately: impressions/clicks, actual calls and
+  WhatsApp enquiries, completed visits, paid move-ins and departures. Ask each
+  family where they first found Rose and deduplicate parent/student contacts.
+
+Useful owner checks: [Search Console](https://search.google.com/search-console),
+[Google Business Profile](https://business.google.com/),
+and [Google's local ranking guidance](https://support.google.com/business/answer/7091).

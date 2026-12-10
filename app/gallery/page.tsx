@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/page-hero";
 import { MasonryGallery } from "@/components/sections/masonry-gallery";
 import { CtaBanner } from "@/components/sections/cta-banner";
 
-export const metadata: Metadata = {
-  title: "Photo Gallery",
+export const metadata = pageMetadata({
+  title: "Hostel Gallery & Room Photo Enquiries",
   description:
-    "Browse real photos of Rose Girls Hostel — rooms, food, study areas, washrooms, terrace, garden, events and common spaces.",
-  alternates: { canonical: "/gallery" },
-};
+    "Explore the Rose Girls Hostel gallery and request current photos of the available room and bathroom before visiting Mid Baneshwor, Kathmandu.",
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return (

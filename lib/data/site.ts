@@ -8,10 +8,10 @@ const mapQuery = `${coordinates.lat},${coordinates.lng}`;
 export const site = {
   name: "Rose Girls Hostel",
   shortName: "Rose",
-  title: "Rose Girls Hostel | Mid Baneshwor, Kathmandu",
+  title: "Girls Hostel in Kathmandu, Mid Baneshwor | Rose Girls Hostel",
   tagline: "A Safe & Comfortable Home for Girls in Kathmandu",
   description:
-    "Rose Girls Hostel on Devkota Sadak, Mid Baneshwor, Kathmandu. Ask about monthly student accommodation, current fees, room photos and a hostel visit.",
+    "Looking for a girls hostel in Kathmandu? Rose Girls Hostel offers monthly student accommodation in Mid Baneshwor. Ask for current fees, room photos and a visit.",
   url: "https://rosegirlshostel.vercel.app/",
   logo: "/icon.png",
   image: {

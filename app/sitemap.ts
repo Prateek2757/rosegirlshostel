@@ -3,8 +3,6 @@ import { rooms } from "@/lib/data/rooms";
 import { site } from "@/lib/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticPages = [
     { path: "", priority: 1 },
     { path: "/rooms", priority: 0.9 },
@@ -20,15 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
   ].map(({ path, priority }) => ({
-    url: `${site.url}${path}`,
-    lastModified: now,
+    url: new URL(path || "/", site.url).href,
+    images: path === "" ? [new URL(site.image.url, site.url).href] : undefined,
     changeFrequency: "monthly" as const,
     priority,
   }));
 
   const roomPages = rooms.map((room) => ({
-    url: `${site.url}/rooms/${room.slug}`,
-    lastModified: now,
+    url: new URL(`/rooms/${room.slug}`, site.url).href,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { ruleGroups } from "@/lib/data/rules";
 
-export const metadata: Metadata = {
-  title: "Hostel Rules",
+export const metadata = pageMetadata({
+  title: "Student Hostel Rules & Stay Enquiries",
   description:
-    "House rules at Rose Girls Hostel — entry timings, visitor policy, quiet hours, meal timings and payment terms. Clear, fair and designed for everyone's safety.",
-  alternates: { canonical: "/rules" },
-};
+    "Review house rules and ask Rose Girls Hostel in Kathmandu about current entry timings, visitors, minimum stay and payment terms before booking.",
+  path: "/rules",
+});
 
 export default function RulesPage() {
   return (
@@ -18,7 +18,7 @@ export default function RulesPage() {
       <PageHero
         eyebrow="House rules"
         title="Clear rules, fair to everyone"
-        description="Our rules exist for one reason: so 200+ residents can live together safely and comfortably. Nothing here is arbitrary."
+        description="Discuss current entry times, visitor arrangements, minimum stay and payment terms before booking your accommodation."
         breadcrumbs={[{ name: "Hostel Rules", href: "/rules" }]}
       />
       <section className="section-padding pt-4 md:pt-6">

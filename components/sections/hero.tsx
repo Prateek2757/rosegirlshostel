@@ -7,7 +7,6 @@ import {
   ArrowRight,
   BedDouble,
   CalendarCheck,
-  Flower2,
   GraduationCap,
   HeartHandshake,
   MapPin,
@@ -318,7 +317,7 @@ export function Hero() {
           className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#F0D7E2] bg-white/75 px-4 py-1.5 text-[10px] font-medium tracking-[0.18em] text-[#85566F] shadow-[0_3px_14px_rgba(170,86,128,0.05)] dark:border-[#75425D]/50 dark:bg-white/[0.04] dark:text-[#EDC3D5] sm:text-xs"
         >
           <span className="size-1.5 rounded-full bg-[#CE6B97] shadow-[0_0_10px_#ECA4C1]" />
-          YOUR NEXT CHAPTER STARTS HERE
+          ROSE GIRLS HOSTEL · MID BANESHWOR
         </motion.p>
 
         <motion.h1
@@ -326,36 +325,36 @@ export function Hero() {
           id="hero-heading"
           className="mx-auto max-w-[1040px] text-balance font-sans text-[clamp(2rem,4vw,5rem)] font-medium leading-[1.07] tracking-[-0.065em]"
         >
-          A place to belong.
+          Girls hostel in Kathmandu.
           <br />
-          Everything to{" "}
-          <span className="text-[#C24D80] dark:text-[#F0A8C7]">become.</span>
+          <span className="text-[#C24D80] dark:text-[#F0A8C7]">A place to belong.</span>
         </motion.h1>
 
-        {/* <motion.p
+        <motion.p
           {...reveal(0.16)}
           className="mx-auto mt-7 max-w-[540px] text-sm leading-7 text-[#766773] dark:text-[#B6A9B3] sm:text-[17px]"
         >
-          More than a room. A safe, welcoming home for students and young women
-          in Kathmandu. Your everyday, beautifully connected.
-        </motion.p> */}
+          Monthly accommodation for female college and +2 students on Devkota
+          Sadak, Mid Baneshwor. Ask for current fees and room photos, then arrange
+          a visit with your family before deciding.
+        </motion.p>
 
         <motion.div
           {...reveal(0.24)}
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <Link
-            href="/rooms"
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Namaste! Please send the current monthly fees, deposit, included meals and available room photos at Rose Girls Hostel.")}`}
             className="group inline-flex min-h-10 items-center gap-3 rounded-full bg-[#B84075] px-6 text-sm font-medium text-white shadow-[0_8px_25px_rgba(184,64,117,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#9E2B60] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CE6B97] dark:bg-[#F0A7C6] dark:text-[#301B29] dark:hover:bg-[#FFD0E3]"
           >
-            Find your room
+            Get fees & room photos
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>
           <Link
-            href="/contact"
+            href="/book"
             className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#EBCBD9] bg-white/85 px-6 text-sm font-medium text-[#633F54] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#DFA8C0] hover:bg-[#FFF2F7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CE6B97] dark:border-white/15 dark:bg-white/[0.05] dark:text-[#FAEDF5] dark:hover:border-[#EBA6C4]/45 dark:hover:bg-white/10"
           >
-            Schedule a visit
+            Book a hostel visit
           </Link>
         </motion.div>
 

@@ -29,13 +29,13 @@ export function SiteFooter() {
                 src="/images/rosegirlhostellogo.png"
                 alt="Rose Girls Hostel — Grace, Safety, Growth"
                 fill
-                sizes="4080px"
+                sizes="(max-width: 640px) 100vw, 320px"
                 className="object-cover object-center"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              A safe, clean and caring home for female students and working
-              women in the heart of Kathmandu since 2015.
+              Monthly accommodation for female students on Devkota Sadak,
+              Mid Baneshwor, Kathmandu. Contact Rose for current fees and a visit.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2.5">

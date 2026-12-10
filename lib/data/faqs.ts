@@ -2,43 +2,43 @@ export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
-    question: "Is the hostel safe for girls?",
+    question: "How do I choose the best girls hostel in Kathmandu for me?",
     answer:
-      "Safety is our first priority. We have 24/7 trained female security guards, CCTV coverage of all entrances and common areas, biometric entry, a strict visitor management system, and an on-call warden every night. The hostel is in a quiet residential lane with street lighting throughout.",
+      "Compare the total monthly cost, your actual journey to college, room and bathroom sharing, meals, study space and entry arrangements. Visit your shortlisted hostels with a parent or guardian and confirm the current written terms. You can arrange a visit to Rose Girls Hostel in Mid Baneshwor before deciding.",
   },
   {
-    question: "Can parents visit the hostel?",
+    question: "Where is Rose Girls Hostel in Kathmandu?",
     answer:
-      "Absolutely — parents are always welcome. We encourage families to visit before booking and any time after. Visits are logged through our visitor system, and parents can also schedule video tours if they live outside Kathmandu.",
+      "Rose Girls Hostel is on Devkota Sadak, Mid Baneshwor, Kathmandu. The owner-supplied address includes Plus Code M8WQ+43F. Before travelling, message 9824068785 on WhatsApp to confirm the entrance pin, landmark and viewing time.",
   },
   {
-    question: "What is included in the monthly fee?",
+    question: "What is the monthly fee for Rose Girls Hostel?",
     answer:
-      "The monthly fee covers your room, three home-cooked meals a day, high-speed WiFi, hot water, laundry (weekly), daily housekeeping, power backup, and access to all common facilities including the study hall, lounge, garden and rooftop terrace.",
+      "Contact Rose on WhatsApp at 9824068785 for the current fee per person and available room options. Ask for a breakdown of the monthly fee, deposit, admission charge, included meals and any additional charges. Confirm the amount and deposit refund terms before making a payment.",
   },
   {
-    question: "Are meals included? What about dietary preferences?",
+    question: "Which meals and facilities are included in the fee?",
     answer:
-      "Yes, breakfast, lunch and dinner are included. Our kitchen serves fresh, healthy Nepali and continental meals with daily vegetarian options. We happily accommodate allergies and special diets — just let us know when you book.",
+      "Ask for the current meal plan, serving times and inclusions for your chosen room. Confirm Wi-Fi, laundry, hot-water times, bathroom sharing and the study arrangement separately. Discuss vegetarian meals, allergies and early classes before booking so the owner can confirm what is possible.",
   },
   {
-    question: "Can I book a room online?",
+    question: "Can parents and students visit the hostel before booking?",
     answer:
-      "Yes. Submit the inquiry form on our Book a Room page and we'll confirm availability within a few hours. You can reserve your room with a small advance via bank transfer, eSewa or Khalti, or schedule a visit first — most residents visit before booking.",
+      "Contact Rose on WhatsApp to arrange a viewing with your family. Share your preferred day, time, college and intended move-in date. Please wait for appointment confirmation before travelling, and ask to see the actual room and bathroom you would use.",
   },
   {
-    question: "How much is the security deposit?",
+    question: "How do I check the route from Rose to my college?",
     answer:
-      "We take a refundable security deposit equal to one month's rent, returned in full when you leave (with 30 days' notice) after deducting any damages. There are no hidden charges — admission fee and deposit are the only one-time payments.",
+      "Tell us the name of your college and the building or gate you use. Check the route from the hostel entrance to that gate and try the journey before choosing a room. The location section labels map distances as straight-line estimates; they are not verified walking distances or times.",
   },
   {
-    question: "What are the entry timings?",
+    question: "What safety, visitor and entry arrangements should I check?",
     answer:
-      "The main gate closes at 9:00 PM. Residents with evening classes, hospital shifts or work can get extended entry with prior approval from the warden — we understand real schedules, especially for medical students and working professionals.",
+      "During your visit, ask who is available during the day and at night, how the entrance is managed, where visitors may go and how late classes are handled. Ask the owner to explain the actual security arrangements and emergency contact procedure rather than relying on a general safety claim.",
   },
   {
-    question: "Is there a minimum stay period?",
+    question: "Can I confirm availability and the minimum stay on WhatsApp?",
     answer:
-      "Our standard agreement is for a minimum of three months, which suits most academic terms. Shorter stays may be possible in the off-season — contact us and we'll try to help.",
+      "Yes. Send your intended move-in date, room preference and expected length of stay to 9824068785. Ask for current availability, the minimum stay, notice period and reservation terms. Sending an enquiry does not reserve a bed; wait for the owner's confirmation.",
   },
 ];

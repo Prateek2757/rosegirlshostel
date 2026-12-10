@@ -1,19 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Compass, Heart, PartyPopper, Target, Users } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { site } from "@/lib/data/site";
 
-export const metadata: Metadata = {
-  title: "About Us — Our Story, Mission & Community",
+export const metadata = pageMetadata({
+  title: "About Our Student Accommodation",
   description:
-    "Rose Girls Hostel has been a safe home for female students and working women in Kathmandu since 2015. Read our story, mission and community life.",
-  alternates: { canonical: "/about" },
-};
+    "Learn about Rose Girls Hostel, monthly accommodation for female students on Devkota Sadak in Mid Baneshwor, Kathmandu. Contact us to arrange a visit.",
+  path: "/about",
+});
 
 const values = [
   {
@@ -56,8 +55,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title="A decade of being home away from home"
-        description="Since 2015, more than a thousand girls have started their Kathmandu journey from our rooms — students, doctors, engineers and dreamers."
+        title="Rose Girls Hostel in Mid Baneshwor"
+        description="Monthly accommodation for female students on Devkota Sadak, Kathmandu. Get to know the hostel and arrange a visit with your family."
         breadcrumbs={[{ name: "About", href: "/about" }]}
       />
 
@@ -69,7 +68,7 @@ export default function AboutPage() {
               <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-lifted">
                 <Image
                   src="/images/about-story.svg"
-                  alt="The hostel building and garden through the years"
+                  alt="Illustration of student accommodation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -78,27 +77,26 @@ export default function AboutPage() {
             </Reveal>
             <Reveal from="right">
               <span className="mb-3 inline-block rounded-full bg-secondary/40 px-4 py-1.5 text-sm font-medium text-primary dark:bg-secondary dark:text-secondary-foreground">
-                Our story
+                About Rose
               </span>
               <h2 className="font-heading text-3xl font-semibold text-balance md:text-4xl">
-                It started with one sister&apos;s search for a safe room
+                A place to start your Kathmandu student life
               </h2>
               <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
                 <p>
-                  In 2014, our founder spent weeks helping her younger sister find
-                  accommodation in Kathmandu — and was shocked by what passed for a
-                  &ldquo;girls hostel&rdquo;: dark corridors, cold food, and gates
-                  that anyone could walk through.
+                  {site.name} offers monthly accommodation for female college
+                  and +2 students in Mid Baneshwor, Kathmandu. You can find us on
+                  Devkota Sadak and contact us on WhatsApp for current room enquiries.
                 </p>
                 <p>
-                  So she built the hostel she wished existed. {site.name} opened in
-                  2015 with twelve beds, a home kitchen, and one rule: every
-                  resident is treated like family.
+                  Choosing accommodation is a family decision. Ask us about
+                  monthly fees, deposit terms, room sharing, meals and your college
+                  journey before deciding where to stay.
                 </p>
                 <p>
-                  Today we house 200+ residents across four room types, but that
-                  rule hasn&apos;t changed. Parents still get a call when their daughter
-                  seems unwell. The kitchen still tastes like home.
+                  Arrange a visit with your parent or guardian to see the offered
+                  room and discuss your daily routine. Confirm the current
+                  availability and written stay terms with the owner.
                 </p>
               </div>
             </Reveal>
@@ -189,7 +187,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <TestimonialsSection />
       <CtaBanner />
     </>
   );

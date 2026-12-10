@@ -10,6 +10,7 @@ import { RoomCard } from "@/components/shared/room-card";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { getRoom, rooms } from "@/lib/data/rooms";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,11 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const room = getRoom(slug);
   if (!room) return {};
-  return {
-    title: `${room.name} — Rose Girls Hostel`,
-    description: `${room.description} Book the ${room.name} at Rose Girls Hostel, Kathmandu.`,
-    alternates: { canonical: `/rooms/${room.slug}` },
-  };
+  return pageMetadata({
+    title: `${room.name} in Mid Baneshwor, Kathmandu`,
+    description: `Enquire about the ${room.name.toLowerCase()} at Rose Girls Hostel in Mid Baneshwor, Kathmandu. Confirm current monthly fees, bathroom arrangements and availability.`,
+    path: `/rooms/${room.slug}`,
+  });
 }
 
 export default async function RoomDetailPage({ params }: Props) {

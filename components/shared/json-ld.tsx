@@ -1,5 +1,4 @@
 import { site } from "@/lib/data/site";
-import { rooms } from "@/lib/data/rooms";
 import { faqs } from "@/lib/data/faqs";
 
 /** Homepage identity and preferred image for search engines. */
@@ -60,41 +59,14 @@ export function HostelJsonLd() {
     logo: new URL(site.logo, site.url).href,
     image: new URL(site.image.url, site.url).href,
     telephone: site.phone,
-    email: site.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.street,
+      streetAddress: `${site.address.street}, Mid Baneshwor`,
       addressLocality: site.address.city,
       addressRegion: site.address.region,
       postalCode: site.address.postalCode,
       addressCountry: "NP",
     },
-    hasMap: site.mapUrl,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: site.address.lat,
-      longitude: site.address.lng,
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.googleRating,
-      reviewCount: site.reviewCount,
-    },
-    amenityFeature: [
-      "24/7 Security",
-      "CCTV",
-      "High-Speed WiFi",
-      "Home-Cooked Meals",
-      "Laundry",
-      "Power Backup",
-      "Study Room",
-    ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
-    makesOffer: rooms.map((room) => ({
-      "@type": "Offer",
-      name: room.name,
-      url: `${site.url}/rooms/${room.slug}`,
-    })),
-    sameAs: Object.values(site.social),
   };
 
   return (
@@ -134,7 +106,7 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; href: strin
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${site.url}${item.href}`,
+      item: new URL(item.href, site.url).href,
     })),
   };
 
