@@ -23,8 +23,10 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  applicationName: site.name,
+  publisher: site.name,
   title: {
-    default: `${site.name} — Safe & Comfortable Girls Hostel in Kathmandu`,
+    default: site.title,
     template: `%s | ${site.name}`,
   },
   verification: {
@@ -46,15 +48,25 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Safe & Comfortable Girls Hostel in Kathmandu`,
+    title: site.title,
     description: site.description,
+    images: [{ ...site.image }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Girls Hostel in Kathmandu`,
+    title: site.title,
     description: site.description,
+    images: [{ url: site.image.url, alt: site.image.alt }],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
 };
 
 export const viewport: Viewport = {

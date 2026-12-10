@@ -9,10 +9,12 @@ import { LocationSection } from "@/components/sections/location-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { BookingSection } from "@/components/sections/booking-section";
+import { WebsiteJsonLd } from "@/components/shared/json-ld";
 
 export default function HomePage() {
   return (
     <>
+      <WebsiteJsonLd />
       <Hero />
       <FeaturesSection limit={10} />
       <LocationSection />

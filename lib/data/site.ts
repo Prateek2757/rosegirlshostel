@@ -8,10 +8,18 @@ const mapQuery = `${coordinates.lat},${coordinates.lng}`;
 export const site = {
   name: "Rose Girls Hostel",
   shortName: "Rose",
+  title: "Rose Girls Hostel | Mid Baneshwor, Kathmandu",
   tagline: "A Safe & Comfortable Home for Girls in Kathmandu",
   description:
-    "Rose Girls Hostel offers safe, clean and affordable accommodation for female students and working women in Kathmandu — with healthy home-cooked meals, 24/7 security, high-speed WiFi and a warm, supportive community.",
+    "Rose Girls Hostel on Devkota Sadak, Mid Baneshwor, Kathmandu. Ask about monthly student accommodation, current fees, room photos and a hostel visit.",
   url: "https://rosegirlshostel.vercel.app/",
+  logo: "/icon.png",
+  image: {
+    url: "/images/hostel-exterior.webp",
+    width: 1178,
+    height: 904,
+    alt: "Rose Girls Hostel exterior in Mid Baneshwor, Kathmandu",
+  },
   phone: "+977 9824068785",
   mobile: "+9779824068785",
   whatsapp: "9779824068785",
