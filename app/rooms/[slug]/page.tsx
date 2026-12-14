@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Ruler, Users } from "lucide-react";
+import { ArrowLeft, Check, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/shared/page-hero";
@@ -60,6 +60,7 @@ export default async function RoomDetailPage({ params }: Props) {
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
+                  style={{ objectPosition: room.imagePosition }}
                 />
                 {room.popular && (
                   <Badge className="absolute top-4 left-4 bg-gold text-gold-foreground shadow-soft">
@@ -77,20 +78,14 @@ export default async function RoomDetailPage({ params }: Props) {
                 Contact us for availability and the best plan for your stay.
               </p>
 
-              <div className="mt-5 flex gap-6 text-sm text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <Ruler className="size-4.5 text-primary" aria-hidden="true" />
-                  {room.size}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Users className="size-4.5 text-primary" aria-hidden="true" />
-                  {room.capacity} {room.capacity === 1 ? "person" : "people"}
-                </span>
-              </div>
+              <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
+                <Users className="size-4.5 text-primary" aria-hidden="true" />
+                {room.capacity} {room.capacity === 1 ? "person" : "people"}
+              </p>
 
               <p className="mt-6 leading-relaxed text-muted-foreground">{room.description}</p>
 
-              <h2 className="mt-8 font-heading text-lg font-semibold">What&apos;s included</h2>
+              <h2 className="heading-card mt-8">What&apos;s included</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {room.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 text-sm">
@@ -113,7 +108,7 @@ export default async function RoomDetailPage({ params }: Props) {
 
           <div className="mt-20">
             <div className="mb-8 flex items-center justify-between">
-              <h2 className="font-heading text-2xl font-semibold">Other rooms</h2>
+              <h2 className="heading-section">Other rooms</h2>
               <Button asChild variant="ghost">
                 <Link href="/rooms">
                   <ArrowLeft className="size-4" /> All rooms

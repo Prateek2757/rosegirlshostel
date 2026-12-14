@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     type: "professional",
     quote:
-      "The WiFi actually holds up on video calls, power backup means I never miss a deadline, and the deluxe room feels like a serviced apartment at half the price.",
+      "The WiFi actually holds up on video calls, power backup means I never miss a deadline.",
   },
   {
     name: "Anisha Gurung",

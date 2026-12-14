@@ -41,7 +41,7 @@ export default function PricingPage() {
                       Most Popular
                     </Badge>
                   )}
-                  <h2 className="font-heading text-lg font-semibold">{room.name}</h2>
+                  <h2 className="heading-card">{room.name}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">{room.tagline}</p>
                   <p className="mt-5 font-heading text-xl font-semibold text-primary dark:text-secondary-foreground">
                     Enquire for Current Rates

@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-svh flex-col items-center justify-center px-4 text-center">
       <p className="font-heading text-7xl font-bold text-gradient">404</p>
-      <h1 className="mt-4 font-heading text-2xl font-semibold">
+      <h1 className="heading-page mt-4">
         This room doesn&apos;t exist
       </h1>
       <p className="mt-2 max-w-md text-muted-foreground">

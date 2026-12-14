@@ -151,19 +151,51 @@
   html {
     @apply font-sans scroll-smooth;
   }
-  h1,
-  h2,
-  h3,
+  h1 {
+    @apply heading-page;
+  }
+  h2 {
+    @apply heading-section;
+  }
+  h3 {
+    @apply heading-card;
+  }
   h4,
   h5,
   h6 {
-    @apply font-heading;
+    @apply heading-compact;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
   }
+}
+
+/* Shared heading scale. Use the role class when a heading appears in a card
+ * or compact UI, regardless of its semantic HTML level. */
+@utility heading-page {
+  @apply font-heading text-4xl font-semibold leading-tight tracking-tight text-balance;
+
+  @variant md {
+    @apply text-5xl;
+  }
+}
+
+@utility heading-section {
+  @apply font-heading text-3xl font-semibold leading-tight tracking-tight text-balance;
+
+  @variant md {
+    @apply text-4xl;
+  }
+}
+
+@utility heading-card {
+  @apply font-heading text-xl font-semibold leading-snug tracking-tight;
+}
+
+@utility heading-compact {
+  @apply font-heading text-base font-semibold leading-snug;
 }
 
 @utility glass {

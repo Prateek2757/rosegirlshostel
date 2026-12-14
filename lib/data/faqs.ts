@@ -1,3 +1,5 @@
+import { site } from "@/lib/data/site";
+
 export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
@@ -9,7 +11,7 @@ export const faqs: Faq[] = [
   {
     question: "Where is Rose Girls Hostel in Kathmandu?",
     answer:
-      "Rose Girls Hostel is on Devkota Sadak, Mid Baneshwor, Kathmandu. The owner-supplied address includes Plus Code M8WQ+43F. Before travelling, message 9824068785 on WhatsApp to confirm the entrance pin, landmark and viewing time.",
+      `Rose Girls Hostel is on Devkota Sadak, Mid Baneshwor, Kathmandu. Our exact map pin is ${site.address.lat.toFixed(6)}, ${site.address.lng.toFixed(6)} (Plus Code ${site.address.plusCode}). Before travelling, message ${site.whatsapp.slice(3)} on WhatsApp to arrange your viewing time.`,
   },
   {
     question: "What is the monthly fee for Rose Girls Hostel?",

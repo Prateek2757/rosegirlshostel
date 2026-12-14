@@ -4,9 +4,10 @@ export type Room = {
   tagline: string;
   /** Monthly price in NPR. */
   price: number;
-  size: string;
   capacity: number;
   image: string;
+  /** Keep the beds in view when portrait photos fill a landscape card. */
+  imagePosition?: string;
   popular?: boolean;
   features: string[];
   description: string;
@@ -18,9 +19,9 @@ export const rooms: Room[] = [
     name: "Single Room",
     tagline: "Your own private space",
     price: 18000,
-    size: "120 sq. ft.",
     capacity: 1,
-    image: "/images/room-single.svg",
+    image: "/images/room-single.jpeg",
+    imagePosition: "center 75%",
     features: [
       "Private attached bathroom",
       "Study desk & ergonomic chair",
@@ -37,10 +38,10 @@ export const rooms: Room[] = [
     name: "Twin Sharing",
     tagline: "Comfort with a companion",
     price: 13000,
-    size: "160 sq. ft.",
     capacity: 2,
     popular: true,
-    image: "/images/room-twin.svg",
+    image: "/images/room-twin.jpeg",
+    imagePosition: "center 85%",
     features: [
       "Two single beds with storage",
       "Individual study desks",
@@ -57,7 +58,6 @@ export const rooms: Room[] = [
     name: "Triple Sharing",
     tagline: "Budget-friendly & social",
     price: 10000,
-    size: "200 sq. ft.",
     capacity: 3,
     image: "/images/room-triple.svg",
     features: [
@@ -72,23 +72,21 @@ export const rooms: Room[] = [
       "The most affordable way to live comfortably in Kathmandu. Perfect for undergraduate students who enjoy company and want to keep costs low without compromising on cleanliness or safety.",
   },
   {
-    slug: "deluxe-room",
-    name: "Deluxe Room",
-    tagline: "Premium living, hotel-grade comfort",
+    slug: "four-sharing",
+    name: "Four Sharing",
+    tagline: "Four-person room with an attached washroom",
     price: 25000,
-    size: "180 sq. ft.",
-    capacity: 1,
-    image: "/images/room-deluxe.svg",
+    capacity: 4,
+    image: "/images/room-four.svg",
     features: [
-      "Queen-size bed with premium mattress",
+      "Four beds with mattresses",
       "Private balcony with city view",
-      "En-suite bathroom with geyser",
-      "Mini refrigerator & kettle",
-      "Air conditioning",
+      "Attached washroom",
+      "High-speed WiFi",
       "Priority housekeeping",
     ],
     description:
-      "Our finest room — a hotel-grade private suite with a balcony, premium furnishing and extra amenities. Designed for working professionals and long-stay international students.",
+      "A room shared by four residents, with four beds and an attached washroom. A comfortable shared space for students and working professionals.",
   },
 ];
 

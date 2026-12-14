@@ -66,7 +66,7 @@ const images = [
   { name: "room-single", w: 900, h: 675, palette: "lavender", label: "SINGLE ROOM" },
   { name: "room-twin", w: 900, h: 675, palette: "purple", label: "TWIN SHARING" },
   { name: "room-triple", w: 900, h: 675, palette: "warm", label: "TRIPLE SHARING" },
-  { name: "room-deluxe", w: 900, h: 675, palette: "dusk", label: "DELUXE ROOM" },
+  { name: "room-four", w: 900, h: 675, palette: "dusk", label: "FOUR SHARING" },
   { name: "gallery-room-1", w: 900, h: 675, palette: "lavender", label: "ROOMS" },
   { name: "gallery-room-2", w: 675, h: 900, palette: "purple", label: "ROOMS" },
   { name: "gallery-room-3", w: 800, h: 800, palette: "dusk", label: "ROOMS" },

@@ -118,13 +118,13 @@ export function MasonryGallery({ limit }: { limit?: number }) {
           {current && (
             <figure className="relative">
               <DialogTitle className="sr-only">{current.alt}</DialogTitle>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-black/60">
                 <Image
                   src={current.src}
                   alt={current.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 896px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
               <figcaption className="mt-3 text-center text-sm text-white/90">

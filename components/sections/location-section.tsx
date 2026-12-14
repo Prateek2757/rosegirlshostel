@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { site } from "@/lib/data/site";
 import {
   AdvancedMarker,
   APIProvider,
@@ -165,7 +166,7 @@ function LiveMap({
     return (
       <div className="relative size-full">
         <iframe
-          src={`https://www.google.com/maps?q=${HOSTEL.position.lat},${HOSTEL.position.lng}&z=15&output=embed`}
+          src={site.mapEmbedFallback}
           title="Map of Rose Girls Hostel, Devkota Sadak, Kathmandu"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
@@ -194,11 +195,13 @@ function LiveMap({
         <MapCamera selected={selected} />
         <AdvancedMarker
           position={HOSTEL.position}
-          title="Rose Girls Hostel"
+          title="Open Rose Girls Hostel in Google Maps (opens in a new tab)"
+          clickable
+          onClick={() => window.open(site.mapUrl, "_blank", "noopener,noreferrer")}
           zIndex={200}
           collisionBehavior={CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL}
         >
-          <div className="flex items-center gap-1 rounded-full border-2 border-white bg-[#b83770] px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-[0_4px_16px_rgba(101,26,60,0.24)]">
+          <div className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-white bg-[#b83770] px-3 py-2 text-[11px] font-semibold text-white shadow-[0_4px_16px_rgba(101,26,60,0.24)] transition-colors hover:bg-[#942557]">
             <MapPin className="size-4" /> Rose
           </div>
         </AdvancedMarker>
@@ -331,7 +334,7 @@ export function LocationSection() {
           <span className="inline-flex items-center gap-2 rounded-full border border-rose-200/90 bg-rose-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#aa386b] dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-[#f4b2d0]">
             <MapPin className="size-3.5" /> Right where life happens
           </span>
-          <h2 id="location-heading" className="mt-5 font-heading text-4xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem]">
+          <h2 id="location-heading" className="heading-section mt-5">
             Everything you need, <span className="text-[#be487d] dark:text-[#ef9abc]">close to home.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-stone-600 dark:text-[#b9aeba] sm:text-base">
@@ -442,7 +445,7 @@ export function LocationSection() {
                   <p className="mt-2 leading-6">{error}</p>
                   <a
                     className="mt-3 inline-flex items-center gap-1 font-semibold underline"
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`nearby places Devkota Sadak Kathmandu Nepal`)}`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`nearby places near ${HOSTEL.position.lat},${HOSTEL.position.lng}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

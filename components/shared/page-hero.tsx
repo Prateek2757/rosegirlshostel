@@ -53,7 +53,7 @@ export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroP
               {eyebrow}
             </span>
           )}
-          <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-balance md:text-5xl">
+          <h1 className="heading-page max-w-3xl">
             {title}
           </h1>
           {description && (

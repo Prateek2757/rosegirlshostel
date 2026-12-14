@@ -323,21 +323,21 @@ export function Hero() {
         <motion.h1
           {...reveal(0.08)}
           id="hero-heading"
-          className="mx-auto max-w-[1040px] text-balance font-sans text-[clamp(2rem,4vw,5rem)] font-medium leading-[1.07] tracking-[-0.065em]"
+          className="heading-page mx-auto max-w-[1040px]"
         >
           Girls hostel in Kathmandu.
           <br />
           <span className="text-[#C24D80] dark:text-[#F0A8C7]">A place to belong.</span>
         </motion.h1>
 
-        <motion.p
+        {/* <motion.p
           {...reveal(0.16)}
           className="mx-auto mt-7 max-w-[540px] text-sm leading-7 text-[#766773] dark:text-[#B6A9B3] sm:text-[17px]"
         >
           Monthly accommodation for female college and +2 students on Devkota
           Sadak, Mid Baneshwor. Ask for current fees and room photos, then arrange
           a visit with your family before deciding.
-        </motion.p>
+        </motion.p> */}
 
         <motion.div
           {...reveal(0.24)}
@@ -373,7 +373,7 @@ export function Hero() {
 
         <motion.p
           {...reveal(0.44)}
-          className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-[#9A8492] dark:text-[#A89AA5] md:mt-2"
+          className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-[#9A8492] dark:text-[#A89AA5] md:mt-2"
         >
           <MapPin
             className="size-3.5 text-[#BD5F8A] dark:text-[#E5A2C1]"

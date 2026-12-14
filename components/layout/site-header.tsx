@@ -128,7 +128,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-80">
               <SheetHeader>
-                <SheetTitle className="font-heading text-primary">
+                <SheetTitle className="text-primary">
                   {site.name}
                 </SheetTitle>
               </SheetHeader>

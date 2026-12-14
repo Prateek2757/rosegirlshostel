@@ -4,14 +4,14 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import {
   FacebookIcon,
   InstagramIcon,
-  YoutubeIcon,
+  TikTokIcon,
 } from "@/components/shared/brand-icons";
 import { footerLinks, site } from "@/lib/data/site";
 
 const socials = [
   { label: "Facebook", href: site.social.facebook, icon: FacebookIcon },
   { label: "Instagram", href: site.social.instagram, icon: InstagramIcon },
-  { label: "YouTube", href: site.social.youtube, icon: YoutubeIcon },
+  { label: "Tiktok", href: site.social.tiktok, icon: TikTokIcon },
 ];
 
 export function SiteFooter() {
@@ -81,7 +81,7 @@ export function SiteFooter() {
 
           {footerLinks.map((group) => (
             <nav key={group.title} aria-label={`Footer — ${group.title}`}>
-              <h3 className="font-heading text-sm font-semibold tracking-wide uppercase">
+              <h3 className="heading-compact tracking-wide uppercase">
                 {group.title}
               </h3>
               <ul className="mt-4 space-y-2.5">

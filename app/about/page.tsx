@@ -60,7 +60,6 @@ export default function AboutPage() {
         breadcrumbs={[{ name: "About", href: "/about" }]}
       />
 
-      {/* Story */}
       <section className="section-padding pt-4 md:pt-6">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-2">
@@ -79,7 +78,7 @@ export default function AboutPage() {
               <span className="mb-3 inline-block rounded-full bg-secondary/40 px-4 py-1.5 text-sm font-medium text-primary dark:bg-secondary dark:text-secondary-foreground">
                 About Rose
               </span>
-              <h2 className="font-heading text-3xl font-semibold text-balance md:text-4xl">
+              <h2 className="heading-section">
                 A place to start your Kathmandu student life
               </h2>
               <div className="mt-5 space-y-4 leading-relaxed text-muted-foreground">
@@ -104,7 +103,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission / Vision / Values */}
       <section className="section-padding bg-muted/50 dark:bg-card/30">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <SectionHeading
@@ -118,7 +116,7 @@ export default function AboutPage() {
                   <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                     <value.icon className="size-6" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 font-heading text-xl font-semibold">{value.title}</h3>
+                  <h3 className="heading-card mt-5">{value.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{value.text}</p>
                 </div>
               </StaggerItem>
@@ -127,7 +125,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Owner message */}
       <section className="section-padding">
         <div className="mx-auto max-w-4xl px-4 md:px-6">
           <Reveal>
@@ -163,7 +160,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Resident life */}
       <section className="section-padding bg-muted/50 pt-0 md:pt-0 dark:bg-transparent">
         <div className="mx-auto max-w-7xl px-4 pt-16 md:px-6 md:pt-24">
           <SectionHeading
@@ -178,7 +174,7 @@ export default function AboutPage() {
                   <span className="flex size-12 items-center justify-center rounded-2xl bg-secondary/40 text-primary dark:bg-secondary dark:text-secondary-foreground">
                     <activity.icon className="size-6" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 font-heading text-xl font-semibold">{activity.title}</h3>
+                  <h3 className="heading-card mt-5">{activity.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{activity.text}</p>
                 </div>
               </StaggerItem>

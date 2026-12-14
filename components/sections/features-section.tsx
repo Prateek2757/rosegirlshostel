@@ -33,7 +33,7 @@ export function FeaturesSection({ limit }: { limit?: number }) {
                 >
                   <feature.icon className="size-6" aria-hidden="true" />
                 </span>
-                <h3 className="font-heading text-base font-semibold">{feature.title}</h3>
+                <h3 className="heading-card">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {feature.description}
                 </p>

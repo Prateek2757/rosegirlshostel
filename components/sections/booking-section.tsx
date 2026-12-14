@@ -47,7 +47,7 @@ export function BookingSection({ defaultRoom }: { defaultRoom?: string }) {
                       <item.icon className="size-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-heading font-semibold">{item.title}</p>
+                      <p className="heading-compact">{item.title}</p>
                       <p className="mt-0.5 text-sm text-muted-foreground">{item.text}</p>
                     </div>
                   </li>

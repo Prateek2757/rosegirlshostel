@@ -56,7 +56,7 @@ export function HostelChoiceSection() {
           {checks.map((item) => (
             <article key={item.title} className="flex flex-col rounded-2xl border bg-card p-6 shadow-soft">
               <Check className="mb-4 size-6 text-primary" aria-hidden="true" />
-              <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
+              <h3 className="heading-card">{item.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">{item.text}</p>
               <Link href={item.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
                 {item.link} <ArrowRight className="size-4" aria-hidden="true" />

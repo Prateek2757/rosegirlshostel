@@ -59,6 +59,12 @@ export function HostelJsonLd() {
     logo: new URL(site.logo, site.url).href,
     image: new URL(site.image.url, site.url).href,
     telephone: site.phone,
+    hasMap: site.mapUrl,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: site.address.lat,
+      longitude: site.address.lng,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: `${site.address.street}, Mid Baneshwor`,

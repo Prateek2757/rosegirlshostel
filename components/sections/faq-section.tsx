@@ -26,7 +26,7 @@ export function FaqSection() {
                 value={`faq-${i}`}
                 className="rounded-2xl border bg-card px-6 shadow-soft last:border-b"
               >
-                <AccordionTrigger className="py-4 text-left font-heading text-base font-medium hover:no-underline">
+                <AccordionTrigger className="py-4 hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">

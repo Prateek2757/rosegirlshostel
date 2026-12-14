@@ -42,14 +42,14 @@ export function FoodSection({ full = false }: { full?: boolean }) {
           <Reveal from="right">
             <div className="overflow-hidden rounded-3xl border bg-card shadow-soft">
               <div className="border-b bg-primary/5 px-6 py-4 dark:bg-primary/10">
-                <h3 className="font-heading text-lg font-semibold">
+                <h3 className="heading-card">
                   {full ? "Weekly menu" : "This week's highlights"}
                 </h3>
               </div>
               <div className="divide-y">
                 {days.map((menu) => (
                   <div key={menu.day} className="px-6 py-4">
-                    <p className="font-heading text-sm font-semibold text-primary dark:text-secondary-foreground">
+                    <p className="heading-compact text-primary dark:text-secondary-foreground">
                       {menu.day}
                     </p>
                     <dl className="mt-2 space-y-1.5 text-sm">

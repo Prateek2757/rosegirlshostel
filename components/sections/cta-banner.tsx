@@ -17,7 +17,7 @@ export function CtaBanner() {
             <div className="relative">
               <h2
                 id="cta-heading"
-                className="mx-auto max-w-2xl font-heading text-3xl font-bold text-balance text-white md:text-4xl"
+                className="heading-section mx-auto max-w-2xl text-white"
               >
                 Limited rooms available for the new semester
               </h2>

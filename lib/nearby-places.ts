@@ -1,12 +1,10 @@
-/**
- * Rose Girls Hostel, Devkota Sadak, Kathmandu.
- * Coordinates are calculated from the user-supplied plus code M8WQ+43F.
- * Confirm that the pin is at the actual hostel entrance before publishing.
- */
+import { site } from "@/lib/data/site";
+
+/** Share the owner's exact location across maps, nearby searches and routes. */
 export const HOSTEL = {
-    name: "Rose Girls Hostel",
-    address: "M8WQ+43F, Devkota Sadak, Kathmandu, Nepal",
-    position: { lat: 27.69505, lng: 85.338965 },
+    name: site.name,
+    address: site.address.full,
+    position: { lat: site.address.lat, lng: site.address.lng },
   } as const;
   
   export const CATEGORY_IDS = [
@@ -74,5 +72,4 @@ export const HOSTEL = {
     return `https://www.google.com/maps/search/?${query.toString()}`;
   }
   
-  export const hostelDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${HOSTEL.position.lat},${HOSTEL.position.lng}`)}`;
-  
+  export const hostelDirectionsUrl = site.directionsUrl;

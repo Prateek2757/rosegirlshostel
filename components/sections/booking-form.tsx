@@ -44,7 +44,7 @@ export function BookingForm({ defaultRoom }: { defaultRoom?: string }) {
         <span className="flex size-16 items-center justify-center rounded-full bg-success/15">
           <CheckCircle2 className="size-8 text-success" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 font-heading text-2xl font-semibold">Thank you!</h3>
+        <h3 className="heading-card mt-5">Thank you!</h3>
         <p className="mt-2 max-w-md text-muted-foreground">{state.message}</p>
         <p className="mt-6 text-sm text-muted-foreground">
           In a hurry? Reach us instantly:

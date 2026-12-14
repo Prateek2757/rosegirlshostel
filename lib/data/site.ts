@@ -1,10 +1,8 @@
-const coordinates = { lat: 27.6953125, lng: 85.33767187 } as const;
+/** Exact hostel location supplied by the owner. */
+const coordinates = { lat: 27.695313, lng: 85.337790 } as const;
 const mapQuery = `${coordinates.lat},${coordinates.lng}`;
+const plusCode = "M8WQ+44F";
 
-/**
- * Global site identity and contact details.
- * Update this single file when the hostel's real details change.
- */
 export const site = {
   name: "Rose Girls Hostel",
   shortName: "Rose",
@@ -28,8 +26,8 @@ export const site = {
   address: {
     street: "Devkota Sadak",
     region: "Bagmati Province",
-    plusCode: "M8WQ+43F",
-    full: "M8WQ+43F, Devkota Sadak, Kathmandu, Bagmati Province 44600, Nepal",
+    plusCode,
+    full: `${plusCode}, Devkota Sadak, Kathmandu, Bagmati Province 44600, Nepal`,
     city: "Kathmandu",
     postalCode: "44600",
     country: "Nepal",
@@ -40,9 +38,9 @@ export const site = {
   googleRating: 4.8,
   reviewCount: 168,
   social: {
-    facebook: "https://facebook.com/rosegirlshostel",
-    instagram: "https://instagram.com/rosegirlshostel",
-    tiktok: "https://tiktok.com/@rosegirlshostel",
+    facebook: "https://www.facebook.com/profile.php?id=61593075113935",
+    instagram: "https://www.instagram.com/rose.girls.hostel",
+    tiktok: "https://www.tiktok.com/@rose.girls.hostel?_r=1&_t=ZS-9C8JeQCZWuF",
     youtube: "https://youtube.com/@rosegirlshostel",
   },
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`,

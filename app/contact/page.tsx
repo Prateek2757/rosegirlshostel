@@ -31,7 +31,7 @@ const contactItems = [
   {
     icon: MapPin,
     title: "Address",
-    lines: [site.address.street, `${site.address.city}, ${site.address.region} ${site.address.postalCode}`, `Plus Code: ${site.address.plusCode}`, site.address.country],
+    lines: [site.address.street, `${site.address.city}, ${site.address.region} ${site.address.postalCode}`, `Plus Code: ${site.address.plusCode}`, `Map pin: ${site.address.lat.toFixed(6)}, ${site.address.lng.toFixed(6)}`, site.address.country],
     href: site.mapUrl,
   },
   {
@@ -71,7 +71,7 @@ export default function ContactPage() {
                       <item.icon className="size-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-heading text-sm font-semibold">{item.title}</p>
+                      <p className="heading-compact">{item.title}</p>
                       {item.lines.map((line) =>
                         item.href ? (
                           <a

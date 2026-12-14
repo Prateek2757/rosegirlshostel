@@ -27,7 +27,7 @@ export default function RulesPage() {
             {ruleGroups.map((group) => (
               <StaggerItem key={group.title} className="h-full">
                 <div className="h-full rounded-3xl border bg-card p-7 shadow-soft">
-                  <h2 className="font-heading text-lg font-semibold text-primary dark:text-secondary-foreground">
+                  <h2 className="heading-card text-primary dark:text-secondary-foreground">
                     {group.title}
                   </h2>
                   <ul className="mt-4 space-y-3">

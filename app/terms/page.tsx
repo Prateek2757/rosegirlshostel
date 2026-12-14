@@ -48,7 +48,7 @@ export default function TermsPage() {
         <div className="mx-auto max-w-3xl space-y-10 px-4 md:px-6">
           {sections.map((section) => (
             <div key={section.title}>
-              <h2 className="font-heading text-xl font-semibold">{section.title}</h2>
+              <h2 className="heading-card">{section.title}</h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">{section.body}</p>
             </div>
           ))}
