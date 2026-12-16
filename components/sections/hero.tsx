@@ -307,7 +307,6 @@ export function Hero() {
       className="relative isolate overflow-hidden bg-[#FFFAFC] text-[#2D222B] transition-colors duration-300 dark:bg-[#100D13] dark:text-[#FAF2F7]"
       aria-labelledby="hero-heading"
     >
-      {/* A faint blush glow instead of a flat white background. */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_72%,rgba(238,156,190,0.16),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_50%_75%,rgba(186,74,132,0.13),transparent_62%)]" />
       <div className="pointer-events-none absolute left-1/2 top-[-290px] h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-[#FFEAF2]/60 blur-[100px] dark:bg-[#7C2D56]/10" />
 

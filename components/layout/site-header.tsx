@@ -41,8 +41,8 @@ export function SiteHeader() {
         className={cn(
           "relative mx-auto flex h-15 max-w-none items-center justify-between overflow-hidden px-4 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]",
           scrolled
-            ? "rounded-2xl border border-pink-200/80 bg-white/95 shadow-[0_8px_32px_rgb(74_21_48/0.12)] dark:border-white/10 dark:bg-[#171318]/70"
-            : "border-b border-pink-200/80 bg-white/95 shadow-soft dark:border-white/10 dark:bg-[#171318]/70"
+            ? "rounded-2xl border border-pink-200/80 bg-white/95 shadow-[0_8px_32px_rgb(74_21_48/0.12)]"
+            : "border-b shadow-soft dark:border-white/10 dark:bg-[#171318]/70"
         )}
       >
         {/* <div
