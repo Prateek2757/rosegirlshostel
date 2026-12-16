@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
-import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
+import { submitInquiry, type InquiryState } from "@/lib/actions/inquiry";
 import { rooms } from "@/lib/data/rooms";
 import { site } from "@/lib/data/site";
 
