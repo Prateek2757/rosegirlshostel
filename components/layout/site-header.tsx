@@ -31,20 +31,8 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "px-2 pt-2 md:px-4 md:pt-3" : "px-0 pt-0"
-      )}
-    >
-      <div
-        className={cn(
-          "relative mx-auto flex h-15 max-w-none items-center justify-between overflow-hidden px-4 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]",
-          scrolled
-            ? "rounded-2xl border border-pink-200/80 bg-white/95 shadow-[0_8px_32px_rgb(74_21_48/0.12)]"
-            : "border-b shadow-soft dark:border-white/10 dark:bg-[#171318]/70"
-        )}
-      >
+    <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 md:px-4 md:pt-3">
+      <div className="relative mx-auto flex h-15 max-w-7xl items-center justify-between overflow-hidden rounded-2xl border border-pink-200/80 bg-white/95 px-4 shadow-[0_8px_32px_rgb(74_21_48/0.12)] backdrop-blur-2xl backdrop-saturate-150 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {/* <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/80 to-transparent dark:via-white/25"
