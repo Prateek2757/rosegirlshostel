@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Phone } from "lucide-react";
+import { LogIn, Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -32,11 +32,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 md:px-4 md:pt-3">
-      <div className="relative mx-auto flex h-15 max-w-7xl items-center justify-between overflow-hidden rounded-2xl border border-pink-200/80 bg-white/95 px-4 shadow-[0_8px_32px_rgb(74_21_48/0.12)] backdrop-blur-2xl backdrop-saturate-150 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        {/* <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/80 to-transparent dark:via-white/25"
-        /> */}
+      <div className="relative mx-auto flex h-15 max-w-7xl items-center justify-between overflow-hidden rounded-2xl border border-pink-200/80 bg-white/95 px-4 shadow-[0_8px_32px_rgb(74_21_48/0.12)] backdrop-blur-2xl backdrop-saturate-150 md:px-6 lg:flex xl:grid xl:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           className={cn(
@@ -72,7 +68,7 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-bold transition-colors duration-200",
+                  "rounded-full px-2.5 py-2 text-sm font-bold transition-colors duration-200 xl:px-3.5",
                   active
                     ? overlaysHero
                       ? "bg-primary text-primary-foreground"
@@ -95,6 +91,17 @@ export function SiteHeader() {
           )}
         >
           <ThemeToggle />
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="hidden h-10 border-pink-200/80 px-3.5 text-sm font-semibold text-foreground hover:bg-accent sm:flex dark:border-white/15"
+          >
+            <Link href="/login">
+              <LogIn className="size-4" aria-hidden="true" />
+              Log in
+            </Link>
+          </Button>
           <Button
             asChild
             size="lg"
@@ -138,6 +145,11 @@ export function SiteHeader() {
                   <Button asChild className="text-2xl">
                     <Link href="/book" onClick={() => setOpen(false)}>
                       Book a Room
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg">
+                    <Link href="/login" onClick={() => setOpen(false)}>
+                      <LogIn className="size-4" aria-hidden="true" /> Log in
                     </Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
