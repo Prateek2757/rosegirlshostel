@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/data/site";
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -15,7 +16,9 @@ export default function LoginPage() {
       heading="Welcome back!"
       subtitle="Log in to continue your journey and get things done."
     >
-      <LoginForm />
+      <Suspense fallback={<div className="h-[540px] w-full rounded-[24px] bg-white/90" />}>
+        <LoginForm />
+      </Suspense>
     </AuthShell>
   );
 }

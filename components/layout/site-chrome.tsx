@@ -6,16 +6,25 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { FloatingCta } from "@/components/layout/floating-cta";
 
-const AUTH_ROUTES = ["/login", "/signup", "/register", "/forgot-password"];
+const STANDALONE_PREFIXES = [
+  "/login",
+  "/verify-email",
+  "/change-password",
+  "/forgot-password",
+  "/auth",
+  "/admin",
+  "/student",
+  "/guardian",
+];
 
-/** Renders the public header, footer, and floating CTA except on standalone auth routes. */
+/** Renders the public header, footer, and floating CTA except on auth and portal routes. */
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isAuthRoute = AUTH_ROUTES.some(
+  const isStandalone = STANDALONE_PREFIXES.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`),
   );
 
-  if (isAuthRoute) {
+  if (isStandalone) {
     return (
       <main id="main" className="flex-1">
         {children}
