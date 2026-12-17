@@ -83,6 +83,7 @@ export const footerLinks: { title: string; links: NavLink[] }[] = [
   {
     title: "Residents",
     links: [
+      { label: "Student Admission Form", href: "/apply" },
       { label: "Book a Room", href: "/book" },
       { label: "Hostel Rules", href: "/rules" },
       { label: "FAQ", href: "/faq" },

@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/rooms", priority: 0.9 },
     { path: "/book", priority: 0.9 },
+    { path: "/apply", priority: 0.9 },
     { path: "/pricing", priority: 0.8 },
     { path: "/facilities", priority: 0.7 },
     { path: "/gallery", priority: 0.7 },

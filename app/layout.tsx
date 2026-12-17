@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { FloatingCta } from "@/components/layout/floating-cta";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { HostelJsonLd } from "@/components/shared/json-ld";
 import { site } from "@/lib/data/site";
 import "./globals.css";
@@ -82,18 +80,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-          >
-            Skip to content
-          </a>
-          <SiteHeader />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <FloatingCta />
+          <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
         <HostelJsonLd />
       </body>
