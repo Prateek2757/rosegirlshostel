@@ -31,6 +31,9 @@ type Admission = {
     institution: string | null;
     course: string | null;
     year: string | null;
+    dob: string | null;
+    dietary: string | null;
+    emergencyNotes: string | null;
     profile: { email: string | null } | null;
     emergencyContacts: { name: string; relationship: string; phone: string }[];
     studentGuardians: {
@@ -109,6 +112,7 @@ export function AdmissionsManager() {
   }
 
   const [selectedBeds, setSelectedBeds] = useState<Record<string, string>>({});
+  const [applicationFees, setApplicationFees] = useState<Record<string, string>>({});
   const [showAdd, setShowAdd] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const { busyKey, isBusy, run } = useBusyAction();
@@ -223,10 +227,20 @@ export function AdmissionsManager() {
         setError("No available bed selected or free to allocate.");
         return;
       }
+      const admission = admissions.find((item) => item.id === admissionId);
+      const fee = Number(applicationFees[admissionId] ?? admission?.agreedFee);
+      if (action === "APPROVE" && (!Number.isFinite(fee) || fee <= 0)) {
+        setError("Confirm a positive monthly fee before approving this application.");
+        return;
+      }
       const res = await fetch(`/api/admin/admissions/${admissionId}/approve`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, bedId: action === "APPROVE" ? bedId : undefined }),
+        body: JSON.stringify({
+          action,
+          bedId: action === "APPROVE" ? bedId : undefined,
+          agreedFee: action === "APPROVE" ? fee : undefined,
+        }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -243,8 +257,7 @@ export function AdmissionsManager() {
         <div>
           <h1 className="font-heading text-2xl font-bold md:text-3xl">Admissions & Bed Allocation</h1>
           <p className="text-sm text-muted-foreground">
-            Admit students with full details, add parents manually, send email verification + OTP,
-            and allocate beds.
+            Review online student applications, confirm monthly fees and allocate beds, or add an admission manually.
           </p>
         </div>
         <div className="flex gap-2">
@@ -422,9 +435,19 @@ export function AdmissionsManager() {
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Pref: <strong>{adm.preferredRoom ?? "UNDECIDED"}</strong> · Agreed Fee:{" "}
-                      <strong>NPR {adm.agreedFee}</strong> · Joining:{" "}
+                      <strong>{Number(adm.agreedFee) > 0 ? `NPR ${adm.agreedFee}` : "To be confirmed"}</strong> · Joining:{" "}
                       {adm.joiningDate.slice(0, 10)}
                     </p>
+                    {(adm.student.course || adm.student.year || adm.student.dob) && (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Course: {adm.student.course || "N/A"} · Year: {adm.student.year || "N/A"} · DOB: {adm.student.dob?.slice(0, 10) || "N/A"}
+                      </p>
+                    )}
+                    {(adm.student.dietary || adm.student.emergencyNotes) && (
+                      <p className="mt-1 whitespace-pre-wrap break-words text-xs text-muted-foreground">
+                        Dietary: {adm.student.dietary || "None specified"} · Support needs: {adm.student.emergencyNotes || "None specified"}
+                      </p>
+                    )}
                     {ec && (
                       <p className="mt-1 text-xs text-muted-foreground">
                         Emergency: {ec.name} ({ec.relationship}) · {ec.phone}
@@ -447,6 +470,17 @@ export function AdmissionsManager() {
 
                   {canApprove && (
                     <div className="flex flex-wrap items-center gap-2">
+                      <Input
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        aria-label={`Agreed monthly fee in NPR for ${adm.student.legalName}`}
+                        placeholder="Monthly fee (NPR)"
+                        value={applicationFees[adm.id] ?? (Number(adm.agreedFee) > 0 ? adm.agreedFee : "")}
+                        onChange={(e) => setApplicationFees((prev) => ({ ...prev, [adm.id]: e.target.value }))}
+                        disabled={isBusy}
+                        className="h-9 w-40 text-xs"
+                      />
                       <select
                         aria-label="Select bed for allocation"
                         value={selectedBeds[adm.id] ?? availableBeds[0]?.id ?? ""}

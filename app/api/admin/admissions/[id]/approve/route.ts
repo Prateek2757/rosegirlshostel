@@ -78,6 +78,14 @@ export async function POST(
       );
     }
 
+    const agreedFee = d.agreedFee ?? Number(admission.agreedFee);
+    if (!Number.isFinite(agreedFee) || agreedFee <= 0) {
+      return NextResponse.json(
+        { error: "Confirm a positive monthly fee before approving this application." },
+        { status: 400 },
+      );
+    }
+
     const bedId = d.bedId;
     await db.$transaction(async (tx) => {
       // Lock the bed row to prevent concurrent double-allocation.
@@ -122,7 +130,7 @@ export async function POST(
         where: { id: admission.id },
         data: {
           status: AdmissionStatus.ACTIVE,
-          agreedFee: d.agreedFee ? d.agreedFee.toFixed(2) : admission.agreedFee,
+          agreedFee: agreedFee.toFixed(2),
           notes: d.notes ?? admission.notes,
         },
       });

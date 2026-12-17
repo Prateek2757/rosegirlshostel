@@ -107,7 +107,7 @@ export function SiteHeader() {
             size="lg"
             className="hidden h-10 bg-linear-to-r from-primary to-[#f06292] px-3.5 text-sm text-primary-foreground shadow-soft transition-shadow duration-200 hover:shadow-lifted sm:flex"
           >
-            <Link href="/book">Book a Room</Link>
+            <Link href="/apply">Apply Now</Link>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -143,8 +143,8 @@ export function SiteHeader() {
                 ))}
                 <div className="mt-4 flex flex-col gap-2 border-t pt-4">
                   <Button asChild className="text-2xl">
-                    <Link href="/book" onClick={() => setOpen(false)}>
-                      Book a Room
+                    <Link href="/apply" onClick={() => setOpen(false)}>
+                      Apply Now
                     </Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
